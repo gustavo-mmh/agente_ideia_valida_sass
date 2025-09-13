@@ -1,0 +1,1 @@
+# Agente para processar imagens

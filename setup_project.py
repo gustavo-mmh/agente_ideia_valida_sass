@@ -3,12 +3,12 @@ import os
 # Estrutura de diretórios e arquivos
 structure = {
     "app.py": """from flask import Flask
-from routes.captions import captions_bp
+from routes.captions import idea_bp
 from routes.images import images_bp
 
 def create_app():
     app = Flask(__name__)
-    app.register_blueprint(captions_bp, url_prefix="/captions")
+    app.register_blueprint(idea_bp, url_prefix="/captions")
     app.register_blueprint(images_bp, url_prefix="/images")
     return app
 
@@ -39,9 +39,9 @@ requests>=2.31.0
     "routes": {
         "__init__.py": "",
         "captions.py": """from flask import Blueprint, request, jsonify
-captions_bp = Blueprint("captions", __name__)
+idea_bp = Blueprint("captions", __name__)
 
-@captions_bp.route("/", methods=["POST"])
+@idea_bp.route("/", methods=["POST"])
 def criar_legenda():
     data = request.get_json()
     texto = data.get("texto", "roupa infantil")
